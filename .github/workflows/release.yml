@@ -1,0 +1,50 @@
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+
+      # A release must never ship content that failed the gates.
+      - name: Run the full check
+        run: npm run check
+
+      - name: Verify the tag matches the manifest version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          manifest="v$(node -p "require('./seo-agent-toolkit.json').version")"
+          if [ "$manifest" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match manifest version ${manifest}"
+            exit 1
+          fi
+
+      - name: Stage the release artifact
+        run: npm run release -- --strict
+
+      - name: Archive
+        run: |
+          version="$(node -p "require('./seo-agent-toolkit.json').version")"
+          cd dist/release
+          tar -czf "../../seo-agent-toolkit-${version}.tar.gz" "seo-agent-toolkit-${version}"
+          zip -qr "../../seo-agent-toolkit-${version}.zip" "seo-agent-toolkit-${version}"
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: |
+            seo-agent-toolkit-*.tar.gz
+            seo-agent-toolkit-*.zip
+          generate_release_notes: true

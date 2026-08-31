@@ -1,0 +1,12 @@
+source,target,status
+https://old.example.com/a,https://new.example.com/a,301
+https://old.example.com/loop-1,https://old.example.com/loop-2,301
+https://old.example.com/loop-2,https://old.example.com/loop-1,301
+https://old.example.com/self,https://old.example.com/self,301
+https://old.example.com/chain-1,https://old.example.com/chain-2,301
+https://old.example.com/chain-2,https://new.example.com/final,301
+https://old.example.com/temporary,https://new.example.com/temporary,302
+https://old.example.com/relative,/new/relative,301
+,https://new.example.com/orphan-target,301
+https://old.example.com/gone,,410
+https://old.example.com/nostatus,https://new.example.com/nostatus,

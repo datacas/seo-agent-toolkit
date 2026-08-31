@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/seo-agent-toolkit.schema.json",
+  "title": "SEO Agent Toolkit manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "name", "version", "skills", "entrySkill"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "seo-agent-toolkit" },
+    "schemaVersion": { "const": 1 },
+    "name": { "const": "seo-agent-toolkit" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+    "description": { "type": "string" },
+    "entrySkill": { "type": "string", "const": "seo-orchestrator" },
+    "skills": {
+      "type": "array",
+      "minItems": 17,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^seo-[a-z0-9-]+$"
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "canonicalSkillsDirectory": { "type": "string" },
+        "generatedArtifactsDirectory": { "type": "string" },
+        "evidenceScriptsDirectory": { "type": "string" },
+        "installStrategy": { "type": "string" },
+        "customInstaller": { "type": "boolean" }
+      }
+    }
+  }
+}

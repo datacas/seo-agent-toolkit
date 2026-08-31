@@ -1,0 +1,17 @@
+{
+  "_comment": "Three-language cluster with two deliberate defects: the German page never links back to English (broken reciprocity), and the English page points at a French URL that is not in the set.",
+  "pages": [
+    { "url": "https://example.com/en/product",
+      "hreflang": [
+        { "lang": "en", "href": "https://example.com/en/product" },
+        { "lang": "de", "href": "https://example.com/de/produkt" },
+        { "lang": "fr", "href": "https://example.com/fr/produit" },
+        { "lang": "x-default", "href": "https://example.com/en/product" }
+      ] },
+    { "url": "https://example.com/de/produkt",
+      "hreflang": [
+        { "lang": "de", "href": "https://example.com/de/produkt" },
+        { "lang": "x-default", "href": "https://example.com/en/product" }
+      ] }
+  ]
+}

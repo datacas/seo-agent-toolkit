@@ -1,0 +1,13 @@
+diff --git a/src/templates/page.html b/src/templates/page.html
+--- a/src/templates/page.html
++++ b/src/templates/page.html
+@@
+-<link rel="canonical" href="{{ canonicalUrl }}">
++<meta name="robots" content="noindex">
++<link rel="canonical" href="/">
+diff --git a/src/routes.js b/src/routes.js
+--- a/src/routes.js
++++ b/src/routes.js
+@@
+-return redirect('/new', 301)
++return redirect('/new', 302)

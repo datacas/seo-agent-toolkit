@@ -1,0 +1,71 @@
+name: validate
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm ci
+
+      # Generated content must match its source. A skill whose policy or bundled
+      # scripts are stale would install incomplete, so this gate is blocking.
+      - name: Check generated content is up to date
+        run: npm run build:check
+
+      - name: Type check
+        run: npm run typecheck
+
+      # Frontmatter, portability, self-containment, broken references, manifest.
+      - name: Validate pack structure
+        run: npm run validate
+
+      # Reference validator from the Agent Skills project: frontmatter + naming.
+      - name: Validate against the Agent Skills reference validator
+        run: |
+          # skills-ref validates one skill directory per invocation.
+          status=0
+          for dir in skills/*/; do
+            if ! npx --yes skills-ref@latest validate "$dir"; then status=1; fi
+          done
+          exit $status
+
+      - name: Deterministic tests
+        run: npm test
+
+      # Smoke-test the eval harness offline. This proves the harness runs; it does
+      # not evaluate any model and contacts nothing.
+      - name: Eval harness smoke test
+        run: |
+          node evals/run.mjs
+          SEO_EVAL_PROVIDER=echo node evals/run.mjs --json > /dev/null
+
+  # Behavioural model evals are opt-in, manually triggered and never block.
+  # Configure a provider in repository settings before enabling.
+  evals:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Behavioural evals
+        continue-on-error: true
+        env:
+          SEO_EVAL_PROVIDER: ${{ vars.SEO_EVAL_PROVIDER }}
+          SEO_EVAL_URL: ${{ vars.SEO_EVAL_URL }}
+          SEO_EVAL_MODEL: ${{ vars.SEO_EVAL_MODEL }}
+          SEO_EVAL_KEY: ${{ secrets.SEO_EVAL_KEY }}
+        run: node evals/run.mjs --json

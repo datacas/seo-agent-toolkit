@@ -1,0 +1,35 @@
+{
+  "$schema": "./spec/seo-agent-toolkit.schema.json",
+  "format": "seo-agent-toolkit",
+  "schemaVersion": 1,
+  "name": "seo-agent-toolkit",
+  "version": "0.1.0",
+  "description": "Portable, evidence-driven SEO Agent Skills with deterministic evidence tooling and explicit operating contracts.",
+  "entrySkill": "seo-orchestrator",
+  "skills": [
+    "seo-orchestrator",
+    "seo-strategy",
+    "seo-prioritization",
+    "seo-technical-audit",
+    "seo-page-audit",
+    "seo-migration",
+    "seo-change-review",
+    "seo-keyword-research",
+    "seo-serp-analysis",
+    "seo-content-brief",
+    "seo-content-optimizer",
+    "seo-internal-linking",
+    "seo-cannibalization",
+    "seo-schema",
+    "seo-programmatic",
+    "seo-indexation-analysis",
+    "seo-performance-analysis"
+  ],
+  "distribution": {
+    "canonicalSkillsDirectory": "skills",
+    "generatedArtifactsDirectory": "dist",
+    "evidenceScriptsDirectory": "scripts/evidence",
+    "installStrategy": "Prefer a compatible Agent Skills installer such as npx skills add; copy a selected skill directory only when the client has no installer.",
+    "customInstaller": false
+  }
+}

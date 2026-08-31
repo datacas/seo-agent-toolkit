@@ -1,0 +1,5 @@
+url,status,title,description,h1,canonical,robots,sitemap_url
+https://example.com/,200,Home,Welcome home,Home,https://example.com/,index,https://example.com/sitemap.xml
+https://example.com/a,200,Same title,Same description,Page A,https://example.com/a,index,https://example.com/sitemap.xml
+https://example.com/b,200,Same title,Same description,Page B,https://example.com/b,index,https://example.com/sitemap.xml
+https://example.com/old,301,Old page,,,https://example.com/new,,

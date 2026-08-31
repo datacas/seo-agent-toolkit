@@ -1,0 +1,21 @@
+{
+  "//": "Type checking only. Nothing is transpiled: Node runs the .mjs sources directly and esbuild bundles them. This gives type safety over JSDoc annotations without a source/output split.",
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.mjs", "scripts/**/*.mjs", "evals/**/*.mjs", "tests/**/*.mjs"]
+}

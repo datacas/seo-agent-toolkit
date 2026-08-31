@@ -1,0 +1,47 @@
+{
+  "$comment": "Single source of truth for routing. Generates skills/seo-orchestrator/references/routing.md and spec/routing.md, and is asserted by tests/deterministic. Do not hand-edit the generated markdown.",
+  "schemaVersion": 1,
+  "selectionRules": [
+    "Identify the requested outcome, scope and available evidence before selecting skills.",
+    "Prefer the smallest set that answers the request.",
+    "Add a specialist only when its input exists, or when its missing input is itself the point of the diagnosis.",
+    "Do not route from a keyword alone when the user intent is ambiguous.",
+    "When the host cannot load another skill, continue with the routing plan and available instructions; never imply the missing skill ran."
+  ],
+  "routes": [
+    { "id": "full-assessment",      "outcome": "Full assessment or multi-domain request", "primary": ["seo-orchestrator"],                          "additions": ["seo-strategy", "seo-prioritization", "seo-technical-audit", "seo-migration", "seo-performance-analysis"] },
+    { "id": "strategy",             "outcome": "Full SEO strategy",                       "primary": ["seo-strategy", "seo-prioritization"],        "additions": ["seo-technical-audit", "seo-page-audit", "seo-keyword-research", "seo-performance-analysis"] },
+    { "id": "site-audit",           "outcome": "General site audit",                      "primary": ["seo-technical-audit"],                       "additions": ["seo-page-audit", "seo-indexation-analysis"] },
+    { "id": "single-url",           "outcome": "Single URL review",                       "primary": ["seo-page-audit"],                            "additions": ["seo-schema", "seo-internal-linking", "seo-serp-analysis"] },
+    { "id": "migration",            "outcome": "Site or domain migration",                "primary": ["seo-migration"],                             "additions": ["seo-technical-audit", "seo-change-review", "seo-indexation-analysis"] },
+    { "id": "ranking-opportunity",  "outcome": "Ranking opportunity",                     "primary": ["seo-keyword-research", "seo-serp-analysis"],  "additions": ["seo-content-brief", "seo-prioritization"] },
+    { "id": "new-content",          "outcome": "New article or landing page",             "primary": ["seo-content-brief"],                         "additions": ["seo-keyword-research", "seo-serp-analysis", "seo-internal-linking"] },
+    { "id": "improve-content",      "outcome": "Improve existing content",                "primary": ["seo-content-optimizer"],                     "additions": ["seo-page-audit", "seo-performance-analysis"] },
+    { "id": "architecture",         "outcome": "Site architecture",                       "primary": ["seo-internal-linking", "seo-technical-audit"],"additions": ["seo-cannibalization"] },
+    { "id": "duplicate-targeting",  "outcome": "Possible duplicate targeting",            "primary": ["seo-cannibalization"],                       "additions": ["seo-keyword-research", "seo-serp-analysis", "seo-internal-linking"] },
+    { "id": "structured-data",      "outcome": "Structured data",                         "primary": ["seo-schema"],                                "additions": ["seo-page-audit", "seo-technical-audit"] },
+    { "id": "scaled-pages",         "outcome": "Scaled page proposal",                    "primary": ["seo-programmatic"],                          "additions": ["seo-technical-audit", "seo-indexation-analysis", "seo-prioritization"] },
+    { "id": "indexing-anomaly",     "outcome": "Indexing change or anomaly",              "primary": ["seo-indexation-analysis"],                   "additions": ["seo-technical-audit", "seo-performance-analysis"] },
+    { "id": "traffic-change",       "outcome": "Search or traffic change",                "primary": ["seo-performance-analysis"],                  "additions": ["seo-indexation-analysis", "seo-page-audit", "seo-serp-analysis"] },
+    { "id": "code-change",          "outcome": "Code, deployment or SEO specification change", "primary": ["seo-change-review"],                    "additions": ["seo-technical-audit", "seo-schema", "seo-internal-linking"] }
+  ],
+  "boundaries": {
+    "seo-orchestrator": "Sequencing, cross-domain synthesis, conflict resolution and final prioritization. It does not perform specialist analysis and it is not a routing runtime.",
+    "seo-strategy": "Goals, constraints, positioning and the site model. Not raw crawl diagnosis.",
+    "seo-prioritization": "Sequencing, effort, risk and trade-offs across findings that already exist. It does not generate findings.",
+    "seo-technical-audit": "System-wide crawl and indexability mechanics, including delivery performance signals such as Core Web Vitals.",
+    "seo-page-audit": "One page and its observable page-level signals, across technical, content and intent.",
+    "seo-migration": "URL mapping, redirect behavior, before/after comparison and rollback evidence.",
+    "seo-change-review": "SEO impact of a code, deployment or specification change.",
+    "seo-keyword-research": "Query-to-topic mapping and page targeting.",
+    "seo-serp-analysis": "Observed result-page composition and dominant intent, including generative surfaces when data exists.",
+    "seo-content-brief": "Specification for content that does not exist yet.",
+    "seo-content-optimizer": "Editorial deltas to existing content. Never technical infrastructure.",
+    "seo-internal-linking": "Link architecture, hubs, orphans, anchors and depth.",
+    "seo-cannibalization": "Two or more existing URLs competing for one intent.",
+    "seo-schema": "Structured data detection, validation and truthful generation.",
+    "seo-programmatic": "Scaled page generation and preventing scaled low-value pages.",
+    "seo-indexation-analysis": "Indexation state and its evolution across supplied snapshots or datasets.",
+    "seo-performance-analysis": "Search and analytics outcome trends (clicks, impressions, CTR, position, sessions) from supplied datasets. Not page speed; delivery performance belongs to seo-technical-audit."
+  }
+}

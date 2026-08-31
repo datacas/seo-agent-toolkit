@@ -1,0 +1,10 @@
+{
+  "html": {
+    "healthy-page.html": ["title-present", "canonical-present", "jsonld-valid-basic", "hreflang-self-consistent"],
+    "problematic-page.html": ["missing-description", "multiple-h1", "conflicting-robots-canonical", "jsonld-parse-warning", "duplicate-internal-target"],
+    "conflicting-signals.html": ["canonical-conflict", "hreflang-return-link-missing", "jsonld-visible-content-mismatch"]
+  },
+  "crawl": ["duplicate-title", "duplicate-description", "non-200-url"],
+  "migration": ["redirect-chain-or-missing-target", "before-after-url-status-difference"],
+  "schema": {"valid.jsonld": "basic-validity", "problematic.jsonld": "missing-or-invalid-required-shape"}
+}

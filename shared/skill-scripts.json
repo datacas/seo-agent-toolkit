@@ -1,0 +1,125 @@
+{
+  "$comment": "Maps each skill to the evidence entrypoints bundled into skills/<name>/scripts/. Every entry is bundled standalone from src so an individually installed skill carries its own tooling. Duplication across skills is deliberate: Agent Skills must be self-contained.",
+  "schemaVersion": 1,
+  "entrypoints": {
+    "http-trace": {
+      "file": "http-trace.mjs",
+      "summary": "Trace HTTP status, redirect chain, loops and final URL for one target.",
+      "network": true,
+      "usage": "--url <url> [--max-redirects 10]"
+    },
+    "robots": {
+      "file": "robots.mjs",
+      "summary": "Fetch and parse robots.txt into agent groups, rules and declared sitemaps.",
+      "network": true,
+      "usage": "--url <site-url> | --file <robots.txt> [--user-agent <token>]"
+    },
+    "sitemap": {
+      "file": "sitemap.mjs",
+      "summary": "Parse a sitemap or sitemap index into URLs, lastmod values and structural errors.",
+      "network": true,
+      "usage": "--url <sitemap-url> | --file <sitemap.xml>"
+    },
+    "page-signals": {
+      "file": "page-signals.mjs",
+      "summary": "Extract title, meta, headings, canonical, meta robots, hreflang, links, images and JSON-LD from HTML.",
+      "network": true,
+      "usage": "--url <url> | --file <page.html>"
+    },
+    "schema-check": {
+      "file": "schema-check.mjs",
+      "summary": "Extract JSON-LD and report syntax and basic consistency findings.",
+      "network": true,
+      "usage": "--url <url> | --file <page.html|data.jsonld>"
+    },
+    "hreflang-check": {
+      "file": "hreflang-check.mjs",
+      "summary": "Extract hreflang annotations and cross-check per-language reciprocity, self-reference, and x-default presence, duplication and cluster consistency.",
+      "network": false,
+      "usage": "--file <pages.json with url + hreflang arrays>"
+    },
+    "link-graph": {
+      "file": "link-graph.mjs",
+      "summary": "Build an internal link graph from an edge list or crawl export; report inlinks, depth and orphan candidates.",
+      "network": false,
+      "usage": "--file <edges.csv with source,target>"
+    },
+    "duplicate-metadata": {
+      "file": "duplicate-metadata.mjs",
+      "summary": "Detect duplicate titles, descriptions and H1 values across a crawl export.",
+      "network": true,
+      "usage": "--file <crawl.csv> | --url <csv-url>"
+    },
+    "crawl-normalize": {
+      "file": "crawl-normalize.mjs",
+      "summary": "Normalize a crawl CSV from any tool into a canonical JSON row set with status statistics.",
+      "network": true,
+      "usage": "--file <crawl.csv> | --url <csv-url> [--base-url <origin>]"
+    },
+    "sitemap-diff": {
+      "file": "sitemap-diff.mjs",
+      "summary": "Diff two sitemaps or URL sets into added, removed and retained URLs.",
+      "network": false,
+      "usage": "--before <before.xml|csv> --after <after.xml|csv>"
+    },
+    "redirect-map-validate": {
+      "file": "redirect-map-validate.mjs",
+      "summary": "Validate a source/target redirect mapping for chains, loops, self-redirects and missing targets.",
+      "network": false,
+      "usage": "--file <mapping.csv with source,target>"
+    },
+    "migration-compare": {
+      "file": "migration-compare.mjs",
+      "summary": "Compare before/after URL inventories against a redirect map and report regressions.",
+      "network": false,
+      "usage": "--before <before.csv> --after <after.csv> --mapping <mapping.csv>"
+    }
+  },
+  "skills": {
+    "seo-technical-audit": [
+      "http-trace",
+      "robots",
+      "sitemap",
+      "page-signals",
+      "hreflang-check",
+      "duplicate-metadata",
+      "crawl-normalize"
+    ],
+    "seo-page-audit": [
+      "page-signals",
+      "http-trace",
+      "schema-check"
+    ],
+    "seo-migration": [
+      "redirect-map-validate",
+      "migration-compare",
+      "sitemap-diff",
+      "http-trace",
+      "crawl-normalize"
+    ],
+    "seo-schema": [
+      "schema-check",
+      "page-signals"
+    ],
+    "seo-internal-linking": [
+      "link-graph",
+      "crawl-normalize"
+    ],
+    "seo-indexation-analysis": [
+      "sitemap-diff",
+      "sitemap",
+      "crawl-normalize"
+    ],
+    "seo-cannibalization": [
+      "duplicate-metadata",
+      "crawl-normalize"
+    ],
+    "seo-content-optimizer": [
+      "page-signals"
+    ],
+    "seo-change-review": [
+      "page-signals",
+      "hreflang-check"
+    ]
+  }
+}

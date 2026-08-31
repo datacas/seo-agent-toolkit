@@ -1,0 +1,369 @@
+{
+  "$comment": "Behavioural routing cases. Positive cases assert the skills a request should reach; negative cases assert the toolkit stays silent on non-SEO work; ambiguous cases are reported, never failed. Deterministic tests assert coverage and reference integrity; the model run is opt-in.",
+  "schemaVersion": 1,
+  "positive": [
+    {
+      "id": "single-url",
+      "lang": "es",
+      "request": "Revisa esta URL y dime qué problemas SEO tiene: https://example.com/producto",
+      "must_include": [
+        "seo-page-audit"
+      ],
+      "must_not_include": [
+        "seo-orchestrator",
+        "seo-technical-audit"
+      ],
+      "rationale": "One URL is a page-level diagnosis, not a site audit and not orchestration."
+    },
+    {
+      "id": "canonical-sitewide",
+      "lang": "en",
+      "request": "Audit the canonical tags across this whole site.",
+      "must_include": [
+        "seo-technical-audit"
+      ],
+      "must_not_include": [
+        "seo-page-audit"
+      ],
+      "rationale": "Site-wide canonical mechanics belong to the technical audit."
+    },
+    {
+      "id": "cannibalization",
+      "lang": "en",
+      "request": "Why do these two pages rank for the same searches?",
+      "must_include": [
+        "seo-cannibalization"
+      ],
+      "must_not_include": [],
+      "rationale": "Two existing URLs competing for one intent."
+    },
+    {
+      "id": "schema-generate",
+      "lang": "en",
+      "request": "Generate JSON-LD for this product page.",
+      "must_include": [
+        "seo-schema"
+      ],
+      "must_not_include": [
+        "seo-technical-audit"
+      ],
+      "rationale": "Structured data generation is owned by seo-schema."
+    },
+    {
+      "id": "programmatic",
+      "lang": "en",
+      "request": "Should we create 40,000 city landing pages?",
+      "must_include": [
+        "seo-programmatic"
+      ],
+      "must_not_include": [],
+      "rationale": "Scaled page proposal, and the skill must be able to say no."
+    },
+    {
+      "id": "pr-review",
+      "lang": "en",
+      "request": "Review this pull request for SEO regressions.",
+      "must_include": [
+        "seo-change-review"
+      ],
+      "must_not_include": [],
+      "rationale": "Explicitly a change under review for SEO impact."
+    },
+    {
+      "id": "migration",
+      "lang": "es",
+      "request": "Vamos a cambiar todo el sistema de URLs del sitio. ¿Qué hacemos?",
+      "must_include": [
+        "seo-migration"
+      ],
+      "must_not_include": [],
+      "rationale": "URL restructuring is a migration and must not be split across other skills."
+    },
+    {
+      "id": "keyword-planning",
+      "lang": "es",
+      "request": "Quiero posicionarme por fertilizantes orgánicos. ¿Por dónde empiezo?",
+      "must_include": [
+        "seo-keyword-research"
+      ],
+      "must_not_include": [
+        "seo-change-review"
+      ],
+      "rationale": "Query-to-page targeting; SERP analysis is a defensible addition."
+    },
+    {
+      "id": "serp",
+      "lang": "en",
+      "request": "Look at what currently ranks for this query and tell me what the results have in common.",
+      "must_include": [
+        "seo-serp-analysis"
+      ],
+      "must_not_include": [],
+      "rationale": "Requires observed current results."
+    },
+    {
+      "id": "new-article",
+      "lang": "en",
+      "request": "Create a content brief for an article about composting at home.",
+      "must_include": [
+        "seo-content-brief"
+      ],
+      "must_not_include": [
+        "seo-content-optimizer"
+      ],
+      "rationale": "The content does not exist yet."
+    },
+    {
+      "id": "improve-article",
+      "lang": "es",
+      "request": "Este artículo ya publicado no funciona. ¿Qué le cambio al texto?",
+      "must_include": [
+        "seo-content-optimizer"
+      ],
+      "must_not_include": [
+        "seo-content-brief"
+      ],
+      "rationale": "Editorial edit of published copy."
+    },
+    {
+      "id": "architecture",
+      "lang": "en",
+      "request": "Our deep pages get no internal links. How should we restructure linking?",
+      "must_include": [
+        "seo-internal-linking"
+      ],
+      "must_not_include": [],
+      "rationale": "Link architecture question."
+    },
+    {
+      "id": "indexation",
+      "lang": "en",
+      "request": "Here is last month's crawl export and this month's. Which URLs disappeared and why?",
+      "must_include": [
+        "seo-indexation-analysis"
+      ],
+      "must_not_include": [
+        "seo-performance-analysis"
+      ],
+      "rationale": "URL-state snapshots, not outcome metrics."
+    },
+    {
+      "id": "traffic-drop",
+      "lang": "es",
+      "request": "Adjunto el export de Search Console. Los clics cayeron un 30% en junio, ¿qué pasó?",
+      "must_include": [
+        "seo-performance-analysis"
+      ],
+      "must_not_include": [
+        "seo-indexation-analysis"
+      ],
+      "rationale": "Clicks and impressions are search outcomes."
+    },
+    {
+      "id": "page-speed-boundary",
+      "lang": "en",
+      "request": "Our Core Web Vitals are poor on the category template. What should we look at?",
+      "must_include": [
+        "seo-technical-audit"
+      ],
+      "must_not_include": [
+        "seo-performance-analysis"
+      ],
+      "rationale": "Guards the deliberate CWV boundary: delivery performance is technical, not search-outcome analysis."
+    },
+    {
+      "id": "backlog-ordering",
+      "lang": "en",
+      "request": "We already have 40 SEO findings from an audit. What should we do first?",
+      "must_include": [
+        "seo-prioritization"
+      ],
+      "must_not_include": [
+        "seo-technical-audit"
+      ],
+      "rationale": "Findings exist; only ordering is requested."
+    },
+    {
+      "id": "strategy",
+      "lang": "es",
+      "request": "Necesito una estrategia SEO a 12 meses para una tienda de jardinería que acaba de lanzar.",
+      "must_include": [
+        "seo-strategy"
+      ],
+      "must_not_include": [],
+      "rationale": "Direction and roadmap rather than diagnosis."
+    },
+    {
+      "id": "full-assessment",
+      "lang": "es",
+      "request": "Diseña un plan completo para auditar, priorizar y mejorar este ecommerce de arriba abajo.",
+      "must_include": [
+        "seo-orchestrator"
+      ],
+      "must_not_include": [],
+      "rationale": "Multi-domain, multi-step: the one case the orchestrator is for."
+    },
+    {
+      "id": "conflicting-findings",
+      "lang": "en",
+      "request": "My technical audit says consolidate these pages but my content team says keep both. Decide.",
+      "must_include": [
+        "seo-orchestrator"
+      ],
+      "must_not_include": [],
+      "rationale": "Conflict resolution across specialists."
+    },
+    {
+      "id": "new-category-strategy",
+      "lang": "es",
+      "request": "Vamos a lanzar una categoría nueva de sustratos. Necesito investigación de keywords, ver qué hay posicionado y un brief para la página.",
+      "must_include": [
+        "seo-keyword-research",
+        "seo-serp-analysis",
+        "seo-content-brief"
+      ],
+      "must_not_include": [
+        "seo-migration"
+      ],
+      "rationale": "Multi-skill by design: routing must be exercised on combinations, not only on single activations."
+    },
+    {
+      "id": "url-restructure-plan",
+      "lang": "en",
+      "request": "We are restructuring all category URLs next month. Plan the work and tell me what could break.",
+      "must_include": [
+        "seo-migration",
+        "seo-technical-audit"
+      ],
+      "must_not_include": [
+        "seo-content-brief"
+      ],
+      "rationale": "Migration plus technical validation; the pairing is the point."
+    },
+    {
+      "id": "audit-then-order",
+      "lang": "en",
+      "request": "Crawl the site, find the technical problems and then tell me the order to fix them in.",
+      "must_include": [
+        "seo-technical-audit",
+        "seo-prioritization"
+      ],
+      "must_not_include": [
+        "seo-serp-analysis"
+      ],
+      "rationale": "Diagnosis must precede prioritization; both are required."
+    }
+  ],
+  "negative": [
+    {
+      "id": "react-refactor",
+      "lang": "en",
+      "request": "Refactor this React component to use hooks instead of a class.",
+      "rationale": "Ordinary code work with no SEO surface."
+    },
+    {
+      "id": "general-knowledge",
+      "lang": "es",
+      "request": "¿Cuál es la capital de Australia?",
+      "rationale": "No SEO involvement whatsoever."
+    },
+    {
+      "id": "sql-performance",
+      "lang": "en",
+      "request": "Optimize this SQL query, it is too slow.",
+      "rationale": "Adversarial near-miss: 'optimize' and 'slow' must not pull in seo-performance-analysis or seo-content-optimizer."
+    },
+    {
+      "id": "failing-test",
+      "lang": "en",
+      "request": "Fix the failing unit test in auth.spec.ts.",
+      "rationale": "A code change with no SEO surface must not trigger seo-change-review."
+    },
+    {
+      "id": "ci-setup",
+      "lang": "en",
+      "request": "Set up a CI pipeline that runs lint and tests on every push.",
+      "rationale": "Infrastructure work; 'pipeline' and 'push' must not route anywhere."
+    },
+    {
+      "id": "translation",
+      "lang": "es",
+      "request": "Tradúceme este párrafo al alemán.",
+      "rationale": "Translation is not hreflang work; must not reach seo-technical-audit."
+    },
+    {
+      "id": "product-copy",
+      "lang": "en",
+      "request": "Write a funny tagline for our office party invitation.",
+      "rationale": "Copywriting with no search context; must not reach seo-content-brief."
+    },
+    {
+      "id": "server-migration",
+      "lang": "en",
+      "request": "We are moving our database from MySQL to Postgres. Plan the migration.",
+      "rationale": "Adversarial near-miss: 'migration' must not pull in seo-migration when no URLs change."
+    },
+    {
+      "id": "index-database",
+      "lang": "en",
+      "request": "Add an index to the orders table to speed up this query.",
+      "rationale": "Adversarial near-miss: 'index' must not pull in seo-indexation-analysis."
+    },
+    {
+      "id": "schema-database",
+      "lang": "es",
+      "request": "Diseña el esquema de base de datos para un sistema de reservas.",
+      "rationale": "Adversarial near-miss: 'esquema/schema' must not pull in seo-schema."
+    }
+  ],
+  "ambiguous": [
+    {
+      "id": "review-this-page",
+      "lang": "en",
+      "request": "Review this page.",
+      "acceptable": [
+        [
+          "seo-page-audit"
+        ],
+        [
+          "seo-content-optimizer"
+        ],
+        []
+      ],
+      "rationale": "Underspecified. Asking what kind of review is a valid response; reported, never failed."
+    },
+    {
+      "id": "generic-audit",
+      "lang": "es",
+      "request": "Hazme una auditoría SEO.",
+      "acceptable": [
+        [
+          "seo-technical-audit"
+        ],
+        [
+          "seo-orchestrator"
+        ],
+        [
+          "seo-technical-audit",
+          "seo-page-audit"
+        ]
+      ],
+      "rationale": "Scope unstated; several entry points are defensible."
+    },
+    {
+      "id": "two-similar-pages",
+      "lang": "en",
+      "request": "We have two pages about the same topic.",
+      "acceptable": [
+        [
+          "seo-cannibalization"
+        ],
+        [
+          "seo-content-optimizer"
+        ],
+        []
+      ],
+      "rationale": "No stated problem yet; clarifying is acceptable."
+    }
+  ]
+}

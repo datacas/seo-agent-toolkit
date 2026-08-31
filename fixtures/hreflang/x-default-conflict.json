@@ -1,0 +1,85 @@
+{
+  "_comment": "Three distinct x-default defects. The English page declares two x-default annotations, so it cannot be trusted to name one. The German and French pages each declare a different single x-default, so the cluster disagrees. The Italian page points its x-default at a URL that is not in the supplied set, which is unknown rather than wrong.",
+  "pages": [
+    {
+      "url": "https://example.com/en/product",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://example.com/en/product"
+        },
+        {
+          "lang": "de",
+          "href": "https://example.com/de/produkt"
+        },
+        {
+          "lang": "fr",
+          "href": "https://example.com/fr/produit"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://example.com/en/product"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://example.com/de/produkt"
+        }
+      ]
+    },
+    {
+      "url": "https://example.com/de/produkt",
+      "hreflang": [
+        {
+          "lang": "de",
+          "href": "https://example.com/de/produkt"
+        },
+        {
+          "lang": "en",
+          "href": "https://example.com/en/product"
+        },
+        {
+          "lang": "fr",
+          "href": "https://example.com/fr/produit"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://example.com/de/produkt"
+        }
+      ]
+    },
+    {
+      "url": "https://example.com/fr/produit",
+      "hreflang": [
+        {
+          "lang": "fr",
+          "href": "https://example.com/fr/produit"
+        },
+        {
+          "lang": "en",
+          "href": "https://example.com/en/product"
+        },
+        {
+          "lang": "de",
+          "href": "https://example.com/de/produkt"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://example.com/en/product"
+        }
+      ]
+    },
+    {
+      "url": "https://example.com/it/prodotto",
+      "hreflang": [
+        {
+          "lang": "it",
+          "href": "https://example.com/it/prodotto"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://example.com/global/landing"
+        }
+      ]
+    }
+  ]
+}

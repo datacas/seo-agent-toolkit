@@ -1,0 +1,49 @@
+{
+  "name": "seo-agent-toolkit",
+  "version": "0.1.0",
+  "description": "Portable, evidence-driven SEO Agent Skills for compatible agents.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "validate:spec": "for d in skills/*/; do npx --yes skills-ref@latest validate \"$d\" || exit 1; done",
+    "test": "node --test tests/deterministic/*.test.mjs",
+    "check": "npm run build:check && npm run typecheck && npm run validate && npm test",
+    "evals": "node evals/run.mjs",
+    "release": "node scripts/build.mjs --release",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "skills",
+    "shared",
+    "spec",
+    "seo-agent-toolkit.json",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/seo-agent-toolkit.git"
+  },
+  "keywords": [
+    "seo",
+    "agent-skills",
+    "skill",
+    "technical-seo",
+    "structured-data",
+    "migration",
+    "evidence"
+  ]
+}

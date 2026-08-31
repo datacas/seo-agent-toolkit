@@ -1,0 +1,4 @@
+from,to,expected_status
+https://old.example.com/,https://new.example.com/,301
+https://old.example.com/guide,https://new.example.com/guide,301
+https://old.example.com/remove,,410

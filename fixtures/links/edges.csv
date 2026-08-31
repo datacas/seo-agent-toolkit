@@ -1,0 +1,7 @@
+source,target
+https://example.com/,https://example.com/categoria/abonos
+https://example.com/,https://example.com/guia/compostaje
+https://example.com/categoria/abonos,https://example.com/producto/abono-organico
+https://example.com/categoria/abonos,https://example.com/producto/abono-liquido
+https://example.com/guia/compostaje,https://example.com/categoria/abonos
+https://example.com/producto/abono-organico,https://example.com/categoria/abonos

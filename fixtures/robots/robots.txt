@@ -1,0 +1,12 @@
+# Consecutive user-agent lines form one group; a bare Disallow: allows everything.
+User-agent: *
+Disallow: /carrito
+Disallow: /*?session=
+Allow: /carrito/ayuda
+
+User-agent: ExampleBot
+User-agent: OtherBot
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
+Sitemap: https://example.com/sitemap-noticias.xml

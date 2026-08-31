@@ -1,0 +1,4 @@
+url,status,title,canonical,robots
+https://old.example.com/,200,Home,https://old.example.com/,index
+https://old.example.com/guide,200,Guide,https://old.example.com/guide,index
+https://old.example.com/remove,200,Removed,https://old.example.com/remove,index
