@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isPlaceholderRepository } from '../../src/lib/release.mjs';
 import { buildLinkGraph } from '../../src/evidence/link-graph.mjs';
 import { compareMigration } from '../../src/evidence/migration-compare.mjs';
 import { extractPageSignals } from '../../src/evidence/page-signals.mjs';
@@ -337,6 +338,31 @@ test('routing evals exercise multi-skill requests, not only single activations',
   assert.ok(multi.length >= 3, `only ${multi.length} multi-skill routing cases; combinations must be exercised too`);
 });
 
+
+test('a release refuses a placeholder repository URL and accepts a real one', async () => {
+  // Tested through the rule itself, not through this repository's own metadata: an
+  // assertion that depends on the URL happening to be a placeholder breaks the day
+  // someone sets the real one, which is exactly what happened before.
+  for (const url of [undefined, '', '   ', 'git+https://github.com/OWNER/seo-agent-toolkit.git',
+    'https://github.com/your-org/pack', 'https://github.com/USERNAME/pack', 'https://example.com/pack.git']) {
+    assert.equal(isPlaceholderRepository(url), true, `${JSON.stringify(url)} must be refused`);
+  }
+  for (const url of ['git+https://github.com/datacas/seo-agent-toolkit.git',
+    'https://github.com/acme/seo-agent-toolkit', 'git@github.com:acme/pack.git']) {
+    assert.equal(isPlaceholderRepository(url), false, `${url} must be accepted`);
+  }
+
+  // And the guard is actually wired into the release path.
+  const build = await load(join(root, 'scripts', 'build.mjs'));
+  assert.match(build, /--strict.*isPlaceholderRepository/su, 'the strict release must apply the guard');
+
+  // With the repository configured as it is now, a strict release must succeed.
+  const pkg = JSON.parse(await load(join(root, 'package.json')));
+  if (!isPlaceholderRepository(pkg.repository?.url)) {
+    await execFileAsync(process.execPath, ['scripts/build.mjs', '--release', '--strict'], { cwd: root });
+  }
+});
+
 // ------------------------------------------------------------------ build gate
 
 test('build --check reports no drift against committed output', async () => {
@@ -361,14 +387,6 @@ test('build emits every adapter with self-contained skills', async () => {
 
 test('the release artifact carries the skills and no development material', async () => {
   await execFileAsync(process.execPath, ['scripts/build.mjs', '--release'], { cwd: root });
-
-  // Publishing with the placeholder repository URL must be refused.
-  await assert.rejects(
-    execFileAsync(process.execPath, ['scripts/build.mjs', '--release', '--strict'], { cwd: root }),
-    /repository URL/u,
-    'release --strict must refuse a placeholder repository URL'
-  );
-
   const manifestVersion = manifest.version;
   const release = join(root, 'dist', 'release', `seo-agent-toolkit-${manifestVersion}`);
   const entries = await readdir(release);

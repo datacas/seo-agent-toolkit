@@ -2,7 +2,7 @@
 
 **17 focused SEO skills for AI coding agents, with deterministic evidence tooling and a hard rule against inventing numbers.**
 
-[![validate](https://github.com/OWNER/seo-agent-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/OWNER/seo-agent-toolkit/actions/workflows/validate.yml)
+[![validate](https://github.com/datacas/seo-agent-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/datacas/seo-agent-toolkit/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blue)](https://agentskills.io)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen)](https://nodejs.org)
@@ -12,7 +12,7 @@ Works with Claude Code, Codex, OpenCode and any other agent that reads the open
 in the core.
 
 ```bash
-npx skills add OWNER/seo-agent-toolkit -s '*' -a claude-code -g -y
+npx skills add datacas/seo-agent-toolkit -s '*' -a claude-code -g -y
 ```
 
 Then just ask, in your own language:
@@ -83,13 +83,13 @@ updates across 75+ agents, so this project ships **no installer of its own**.
 
 ```bash
 # everything, globally, for Claude Code
-npx skills add OWNER/seo-agent-toolkit -s '*' -a claude-code -g -y
+npx skills add datacas/seo-agent-toolkit -s '*' -a claude-code -g -y
 
 # only what you need, in one project
-npx skills add OWNER/seo-agent-toolkit -s seo-migration -s seo-change-review -a codex -y
+npx skills add datacas/seo-agent-toolkit -s seo-migration -s seo-change-review -a codex -y
 
 # see what is in the pack first
-npx skills add OWNER/seo-agent-toolkit --list
+npx skills add datacas/seo-agent-toolkit --list
 ```
 
 Swap `-a claude-code` for `-a codex`, `-a opencode`, or pass several.

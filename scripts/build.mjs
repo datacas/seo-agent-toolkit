@@ -15,6 +15,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as esbuild } from 'esbuild';
+import { isPlaceholderRepository } from '../src/lib/release.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const checkOnly = process.argv.includes('--check');
@@ -241,7 +242,7 @@ if (!checkOnly && process.argv.includes('--release')) {
   // Staging a release locally is always allowed; publishing one with a placeholder
   // repository URL is not. CI runs this with --strict.
   const pkgForRelease = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-  if (process.argv.includes('--strict') && pkgForRelease.repository.url.includes('OWNER')) {
+  if (process.argv.includes('--strict') && isPlaceholderRepository(pkgForRelease.repository?.url)) {
     throw new Error('Set the real repository URL in package.json before publishing a release');
   }
   const forbidden = ['tests', 'evals', 'fixtures', 'src', 'shared', 'scripts', 'node_modules', 'package.json'];
