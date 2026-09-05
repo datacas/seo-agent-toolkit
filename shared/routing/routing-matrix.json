@@ -23,7 +23,8 @@
     { "id": "scaled-pages",         "outcome": "Scaled page proposal",                    "primary": ["seo-programmatic"],                          "additions": ["seo-technical-audit", "seo-indexation-analysis", "seo-prioritization"] },
     { "id": "indexing-anomaly",     "outcome": "Indexing change or anomaly",              "primary": ["seo-indexation-analysis"],                   "additions": ["seo-technical-audit", "seo-performance-analysis"] },
     { "id": "traffic-change",       "outcome": "Search or traffic change",                "primary": ["seo-performance-analysis"],                  "additions": ["seo-indexation-analysis", "seo-page-audit", "seo-serp-analysis"] },
-    { "id": "code-change",          "outcome": "Code, deployment or SEO specification change", "primary": ["seo-change-review"],                    "additions": ["seo-technical-audit", "seo-schema", "seo-internal-linking"] }
+    { "id": "code-change",          "outcome": "Code, deployment or SEO specification change", "primary": ["seo-change-review"],                    "additions": ["seo-technical-audit", "seo-schema", "seo-internal-linking"] },
+    {"id": "ai-visibility", "outcome": "AI search access, observed mentions and citation changes", "primary": ["seo-ai-visibility"], "additions": ["seo-content-optimizer", "seo-schema", "seo-technical-audit"]}
   ],
   "boundaries": {
     "seo-orchestrator": "Sequencing, cross-domain synthesis, conflict resolution and final prioritization. It does not perform specialist analysis and it is not a routing runtime.",
@@ -42,6 +43,7 @@
     "seo-schema": "Structured data detection, validation and truthful generation.",
     "seo-programmatic": "Scaled page generation and preventing scaled low-value pages.",
     "seo-indexation-analysis": "Indexation state and its evolution across supplied snapshots or datasets.",
-    "seo-performance-analysis": "Search and analytics outcome trends (clicks, impressions, CTR, position, sessions) from supplied datasets. Not page speed; delivery performance belongs to seo-technical-audit."
+    "seo-performance-analysis": "Search and analytics outcome trends (clicks, impressions, CTR, position, sessions) from supplied datasets. Not page speed; delivery performance belongs to seo-technical-audit.",
+    "seo-ai-visibility": "Owns AI crawler access evidence and observed answer samples over time. General result-page intent belongs to seo-serp-analysis; passage editing belongs to seo-content-optimizer."
   }
 }

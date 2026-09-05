@@ -21,6 +21,7 @@ Routing selects work; it does not define a universal skill invocation API.
 | Indexing change or anomaly | seo-indexation-analysis | seo-technical-audit, seo-performance-analysis |
 | Search or traffic change | seo-performance-analysis | seo-indexation-analysis, seo-page-audit, seo-serp-analysis |
 | Code, deployment or SEO specification change | seo-change-review | seo-technical-audit, seo-schema, seo-internal-linking |
+| AI search access, observed mentions and citation changes | seo-ai-visibility | seo-content-optimizer, seo-schema, seo-technical-audit |
 
 ## Selection rules
 
@@ -49,5 +50,6 @@ Routing selects work; it does not define a universal skill invocation API.
 - **seo-programmatic** — Scaled page generation and preventing scaled low-value pages.
 - **seo-indexation-analysis** — Indexation state and its evolution across supplied snapshots or datasets.
 - **seo-performance-analysis** — Search and analytics outcome trends (clicks, impressions, CTR, position, sessions) from supplied datasets. Not page speed; delivery performance belongs to seo-technical-audit.
+- **seo-ai-visibility** — Owns AI crawler access evidence and observed answer samples over time. General result-page intent belongs to seo-serp-analysis; passage editing belongs to seo-content-optimizer.
 
 Deterministic tests assert this file against shared/routing/routing-matrix.json.

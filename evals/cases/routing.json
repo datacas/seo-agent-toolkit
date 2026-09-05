@@ -252,6 +252,19 @@
         "seo-serp-analysis"
       ],
       "rationale": "Diagnosis must precede prioritization; both are required."
+    },
+    {
+      "id": "ai-citation-comparison",
+      "lang": "es",
+      "request": "Compara estas capturas de respuestas de IA del mes pasado y de este mes: ¿ha cambiado la presencia y las citas de nuestra marca?",
+      "must_include": [
+        "seo-ai-visibility"
+      ],
+      "must_not_include": [
+        "seo-performance-analysis",
+        "seo-orchestrator"
+      ],
+      "rationale": "AI answer samples need matched contexts, not traffic analysis."
     }
   ],
   "negative": [

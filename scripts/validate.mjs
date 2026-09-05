@@ -34,7 +34,7 @@ if (!validateManifest(manifest)) {
 check(manifest.name === 'seo-agent-toolkit', 'Manifest name must be seo-agent-toolkit');
 check(manifest.format === 'seo-agent-toolkit' && manifest.schemaVersion === 1, 'Manifest format/schemaVersion is invalid');
 check(manifest.entrySkill === 'seo-orchestrator', 'Manifest entrySkill must be seo-orchestrator');
-check(manifest.skills.length === 17, 'v1 must contain 17 skills');
+check(manifest.skills.length >= 18, 'Pack must contain the baseline skills and AI visibility');
 check(new Set(manifest.skills).size === manifest.skills.length, 'Manifest contains duplicate skills');
 
 const onDisk = (await readdir(join(root, 'skills'), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
@@ -61,6 +61,10 @@ for (const name of manifest.skills) {
     for (const file of await readdir(referenceDir)) {
       const referenceText = await readFile(join(referenceDir, file), 'utf8');
       for (const pattern of forbidden) {
+        // This dated profile reference names crawlers as audit subjects, not host APIs.
+        // Keep every client-tool/configuration prohibition active even here.
+        const subjectReference = name === 'seo-ai-visibility' && file === 'access.md';
+        if (subjectReference && [forbidden[0], forbidden[1], forbidden[2]].includes(pattern)) continue;
         const hit = referenceText.match(pattern);
         if (hit) errors.push(`skills/${name}/references/${file}: provider-specific reference "${hit[0]}" is not allowed in the core`);
       }

@@ -159,3 +159,7 @@ the base pack.
 Provider and model portability; deterministic evidence; provenance and integrity;
 explicit operating-mode contracts; no fabricated metrics; context efficiency;
 SEO-aware change review; safe migration; clean degradation.
+
+Crawler product names in the dated AI visibility access reference describe audit
+subjects, not agent runtime dependencies. Only that reference permits operator names;
+client-specific tool names and configuration paths remain prohibited throughout the core.

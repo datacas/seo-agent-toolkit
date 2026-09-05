@@ -56,7 +56,7 @@ Exit codes are the whole contract:
 The distinction matters: a model answering badly is a result worth reading, while a
 provider that cannot answer at all tells you nothing about the pack.
 
-Routing evals give the model exactly what a host gives it — the 17 names and
+Routing evals give the model exactly what a host gives it — the 18 names and
 descriptions and nothing else — so they measure the descriptions themselves. Negative
 cases assert the toolkit stays silent on non-SEO work, including adversarial
 near-misses on "migration", "index", "schema" and "performance". Ambiguous cases are

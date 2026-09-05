@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "brand": "Example",
+  "hosts": [
+    "example.com"
+  ],
+  "protocol": "desktop-fresh-session-search-on-v1",
+  "observations": [
+    {
+      "query": "Which garden planner should I use?",
+      "platform": "answer-engine",
+      "model": "reported-v1",
+      "language": "en",
+      "location": "GB",
+      "surface": "search-answer",
+      "trial": "1",
+      "observedAt": "2026-09-01T12:00:00Z",
+      "source": "synthetic-capture-before-1",
+      "outcome": "answer",
+      "brandMentioned": true,
+      "citations": null
+    },
+    {
+      "query": "Which garden planner should I use?",
+      "platform": "answer-engine",
+      "model": "reported-v1",
+      "language": "en",
+      "location": "GB",
+      "surface": "search-answer",
+      "trial": "2",
+      "observedAt": "2026-09-01T12:00:00Z",
+      "source": "synthetic-capture-before-2",
+      "outcome": "answer",
+      "brandMentioned": false,
+      "citations": []
+    }
+  ]
+}

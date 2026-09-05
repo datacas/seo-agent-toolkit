@@ -73,6 +73,12 @@
       "summary": "Compare before/after URL inventories against a redirect map and report regressions.",
       "network": false,
       "usage": "--before <before.csv> --after <after.csv> --mapping <mapping.csv>"
+    },
+    "ai-observations": {
+      "file": "ai-observations.mjs",
+      "summary": "Validate annotated AI answer snapshots and compare exact matched contexts with explicit missing-data denominators.",
+      "network": false,
+      "usage": "--file <snapshot.json> | --before <before.json> --after <after.json>"
     }
   },
   "skills": {
@@ -120,6 +126,12 @@
     "seo-change-review": [
       "page-signals",
       "hreflang-check"
+    ],
+    "seo-ai-visibility": [
+      "robots",
+      "http-trace",
+      "page-signals",
+      "ai-observations"
     ]
   }
 }

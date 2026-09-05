@@ -1,6 +1,6 @@
 # SEO Agent Toolkit
 
-**17 focused SEO skills for AI coding agents, with deterministic evidence tooling and a hard rule against inventing numbers.**
+**18 focused SEO skills for AI coding agents, with deterministic evidence tooling and a hard rule against inventing numbers.**
 
 [![validate](https://github.com/datacas/seo-agent-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/datacas/seo-agent-toolkit/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -36,7 +36,7 @@ that can read all three.
 | Clicks dropped 30% and nobody can say why | `seo-performance-analysis` |
 | Product markup needs JSON-LD that is actually true | `seo-schema` |
 
-**Evidence you can check.** Nine skills ship deterministic scripts that fetch,
+**Evidence you can check.** Ten skills ship deterministic scripts that fetch,
 parse and validate — redirect chains, robots rules, sitemaps, JSON-LD, hreflang
 reciprocity, link graphs, crawl diffs. They emit JSON. The agent reasons over that
 JSON. The boundary is enforced, not suggested:
@@ -70,7 +70,7 @@ Read this part. It is the honest half.
 - **It cannot see live search results** unless your agent has a web capability and
   actually retrieves them. Without that, `seo-serp-analysis` says so and stops
   rather than describing a SERP it never saw.
-- **No local SEO, off-page or link building.** Deliberately out of scope for v1.
+- **No local SEO, off-page campaigns or link building.** Deliberately out of scope for v1.
 - **It is not a replacement for judgement.** It gives an agent SEO criteria. It
   does not make the agent an SEO.
 
@@ -99,8 +99,8 @@ its bundled evidence scripts. Installing one skill gives you a working skill —
 `node_modules`, no dependency on this repository. If your client has no installer,
 copy the directory.
 
-> **Context cost:** 17 skills add roughly 2,250 tokens of always-loaded descriptions
-> to every session. If only one project needs SEO, install per project rather than
+> **Context cost:** Each installed skill adds its description to the always-loaded context
+> of every session. If only one project needs SEO, install per project rather than
 > globally.
 
 ## Usage
@@ -116,6 +116,8 @@ Why are these two URLs fighting over the same query?
 Create a content brief for an article about home composting.
 
 Here is last month's crawl and this month's. Which URLs disappeared?
+
+Compare these AI answer captures: did mentions and citations of our brand change?
 
 Review this PR for SEO regressions.
 
@@ -273,6 +275,7 @@ request is made.
 | --- | --- |
 | `seo-indexation-analysis` | Indexation state and its evolution across supplied snapshots |
 | `seo-performance-analysis` | Clicks, impressions, CTR, position trends from supplied datasets |
+| `seo-ai-visibility` | AI crawler access evidence, observed mentions/citations and matched sample comparisons |
 
 Every description states what the skill is for **and what it is not** — `Use when… /
 Do NOT use when… / Use <other> instead when…` — so overlapping skills do not compete

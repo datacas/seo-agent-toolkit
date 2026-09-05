@@ -3,7 +3,7 @@
   "format": "seo-agent-toolkit",
   "schemaVersion": 1,
   "name": "seo-agent-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Portable, evidence-driven SEO Agent Skills with deterministic evidence tooling and explicit operating contracts.",
   "entrySkill": "seo-orchestrator",
   "skills": [
@@ -23,7 +23,8 @@
     "seo-schema",
     "seo-programmatic",
     "seo-indexation-analysis",
-    "seo-performance-analysis"
+    "seo-performance-analysis",
+    "seo-ai-visibility"
   ],
   "distribution": {
     "canonicalSkillsDirectory": "skills",

@@ -28,9 +28,9 @@ const routingMatrix = await readJson('shared', 'routing', 'routing-matrix.json')
 
 // ---------------------------------------------------------------- pack contract
 
-test('manifest names the 17 v1 skills without stale names', () => {
-  assert.equal(manifest.skills.length, 17);
-  assert.equal(new Set(manifest.skills).size, 17);
+test('manifest names the 18 skills without stale names', () => {
+  assert.equal(manifest.skills.length, 18);
+  assert.equal(new Set(manifest.skills).size, 18);
   assert.ok(manifest.skills.includes('seo-migration'));
   assert.ok(manifest.skills.includes('seo-indexation-analysis'));
   assert.ok(!manifest.skills.includes('seo-indexation-monitor'));
@@ -376,7 +376,7 @@ test('build emits every adapter with self-contained skills', async () => {
   assert.equal(plugin.name, manifest.name);
   for (const adapter of ['portable', 'codex-plugin', 'claude-plugin', 'opencode']) {
     const skills = await readdir(join(root, 'dist', adapter, 'skills'));
-    assert.equal(skills.length, 17);
+    assert.equal(skills.length, manifest.skills.length);
     await access(join(root, 'dist', adapter, 'skills', 'seo-migration', 'scripts', 'migration-compare.mjs'));
     const generated = await load(join(root, 'dist', adapter, 'skills', 'seo-orchestrator', 'SKILL.md'));
     assert.match(generated, /## Shared policy/u);

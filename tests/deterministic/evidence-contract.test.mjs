@@ -19,6 +19,8 @@ const SEVERITIES = ['critical', 'high', 'medium', 'low', 'info'];
 // Every entrypoint, with a fixture that exercises it. A tool with no invocation
 // here is a tool whose output contract nothing verifies.
 const invocations = [
+  ['ai-observations', ['--file', 'fixtures/ai-visibility/before.json']],
+  ['ai-observations', ['--before', 'fixtures/ai-visibility/before.json', '--after', 'fixtures/ai-visibility/after.json']],
   ['page-signals', ['--file', 'fixtures/html/problematic-page.html']],
   ['page-signals', ['--file', 'fixtures/html/healthy-page.html']],
   ['page-signals', ['--file', 'fixtures/html/conflicting-signals.html']],

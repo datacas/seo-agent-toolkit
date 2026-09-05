@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Added seo-ai-visibility with dated crawler profiles, explicit evidence boundaries and self-contained access tools.
+- Added offline AI answer snapshot validation and matched-context comparison, with separate missing-data denominators and provenance.
+- Added AI visibility routing, synthetic fixtures and deterministic/behavioral evaluation cases.
+
+
 All notable changes to this project will be documented here.
 
 ## 0.1.0 - 2026-08-30

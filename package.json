@@ -1,6 +1,6 @@
 {
   "name": "seo-agent-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Portable, evidence-driven SEO Agent Skills for compatible agents.",
   "type": "module",
   "engines": {
